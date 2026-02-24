@@ -1,0 +1,30 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/architecture/" />
+  <Folder Name="/architecture/facts/">
+    <Project Path="architecture/facts/Architecture.Facts/Architecture.Facts.csproj" />
+  </Folder>
+  <Folder Name="/backend/">
+    <Project Path="backend/Api.UI/Api.UI.csproj" />
+    <Project Path="backend/Domain/Domain.csproj" />
+    <Project Path="backend/Hosting/Hosting.csproj" />
+    <Project Path="backend/Infrastructure/Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/frontend/">
+    <Project Path="frontend/Hosting/Hosting.csproj" />
+  </Folder>
+  <Folder Name="/e2e/">
+    <Project Path="e2e/BookLibrary.E2E/BookLibrary.E2E.csproj" />
+  </Folder>
+  <Folder Name="/SolutionItems/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path=".editorconfig" />
+    <File Path="../.devcontainer/devcontainer.json" />
+  </Folder>
+</Solution>

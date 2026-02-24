@@ -1,0 +1,22 @@
+{
+  "name": "BookLibrary",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/dotnet:2": {
+      "version": "10.0"
+    }
+  },
+  "forwardPorts": [5001, 5002],
+  "portsAttributes": {
+    "5001": { "label": "Backend API", "protocol": "https" },
+    "5002": { "label": "Frontend", "protocol": "https" }
+  },
+  "postCreateCommand": "dotnet restore src/BookLibrary.slnx",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit"
+      ]
+    }
+  }
+}

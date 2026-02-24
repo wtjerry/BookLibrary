@@ -1,0 +1,131 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+trim_trailing_whitespace = true
+indent_size = 4
+insert_final_newline = true
+max_line_length = 160
+end_of_line = native
+
+resharper_html_space_before_self_closing = true
+ij_xml_space_inside_empty_tag = true
+resharper_place_attribute_on_same_line = false
+place_constructor_initializer_on_same_line = false
+
+[*.{csproj,json,md,props,targets}]
+indent_size = 2
+insert_final_newline = false
+
+[*.DotSettings]
+insert_final_newline = false
+
+[*.cs]
+csharp_using_directive_placement = inside_namespace
+csharp_prefer_simple_default_expression = true
+csharp_style_expression_bodied_methods = when_on_single_line
+csharp_style_var_elsewhere = true
+csharp_style_var_elsewhere.severity = suggestion
+csharp_style_var_for_built_in_types = true
+csharp_style_var_for_built_in_types.severity = suggestion
+csharp_style_var_when_type_is_apparent = true
+csharp_style_var_when_type_is_apparent.severity = warning
+csharp_style_prefer_primary_constructors = false
+csharp_wrap_before_invocation_lpar = false
+csharp_wrap_after_invocation_lpar = true
+csharp_wrap_arguments_style = chop_if_long
+csharp_max_invocation_arguments_on_line = 3
+
+csharp_keep_existing_invocation_parens_arrangement = true
+csharp_keep_existing_list_patterns_arrangement = true
+
+dotnet_code_quality.api_surface = public, internal, private
+
+dotnet_analyzer_diagnostic.severity = warning
+
+dotnet_diagnostic.VSTHRD111.severity = none
+dotnet_diagnostic.VSTHRD003.severity = none
+
+dotnet_diagnostic.CA1002.severity = none
+dotnet_diagnostic.CA1008.severity = none
+dotnet_diagnostic.CA1034.severity = none
+dotnet_diagnostic.CA1040.severity = none
+dotnet_diagnostic.CA1055.severity = suggestion
+dotnet_diagnostic.CA1062.severity = none
+dotnet_diagnostic.CA1848.severity = none
+dotnet_diagnostic.CA1812.severity = none
+dotnet_diagnostic.CA1859.severity = none
+dotnet_diagnostic.CA2007.severity = none
+dotnet_diagnostic.CA5394.severity = none
+
+dotnet_diagnostic.IDE0003.severity = none
+dotnet_diagnostic.IDE0005.severity = none
+dotnet_diagnostic.IDE0009.severity = warning
+dotnet_diagnostic.IDE0031.severity = none
+dotnet_diagnostic.IDE0039.severity = none
+dotnet_diagnostic.IDE0058.severity = none
+dotnet_diagnostic.IDE0060.severity = suggestion
+dotnet_diagnostic.IDE0065.severity = none
+dotnet_diagnostic.IDE0090.severity = none
+dotnet_diagnostic.IDE0100.severity = none
+dotnet_diagnostic.IDE0160.severity = none
+dotnet_diagnostic.IDE0290.severity = none
+dotnet_diagnostic.IDE0305.severity = none
+
+dotnet_diagnostic.SA0001.severity = none
+dotnet_diagnostic.SA1110.severity = none
+dotnet_diagnostic.SA1204.severity = none
+dotnet_diagnostic.SA1500.severity = none
+dotnet_diagnostic.SA1201.severity = none
+dotnet_diagnostic.SA1402.severity = none
+dotnet_diagnostic.SA1412.severity = none
+dotnet_diagnostic.SA1413.severity = none
+dotnet_diagnostic.SA1600.severity = none
+dotnet_diagnostic.SA1601.severity = none
+dotnet_diagnostic.SA1602.severity = none
+dotnet_diagnostic.SA1604.severity = none
+dotnet_diagnostic.SA1611.severity = none
+dotnet_diagnostic.SA1615.severity = none
+dotnet_diagnostic.SA1633.severity = none
+dotnet_diagnostic.SA1649.severity = none
+
+dotnet_diagnostic.S1125.severity = none
+dotnet_diagnostic.S1135.severity = none
+dotnet_diagnostic.S2094.severity = none
+dotnet_diagnostic.S4136.severity = none
+dotnet_diagnostic.S6960.severity = none
+
+dotnet_diagnostic.RS1041.severity = none
+dotnet_diagnostic.RS2008.severity = none
+
+dotnet_style_qualification_for_event = true
+dotnet_style_qualification_for_field = true
+dotnet_style_qualification_for_method = true
+dotnet_style_qualification_for_property = true
+prefer_qualified_reference = false
+csharp_qualified_using_at_nested_scope = true
+resharper_csharp_qualified_using_at_nested_scope = true
+csharp_instance_members_qualify_members = all
+instance_members_qualify_members = all
+resharper_arrange_object_creation_when_type_evident_highlighting = suggestion
+resharper_arrange_object_creation_when_type_not_evident_highlighting = hint
+resharper_redundant_name_qualifier_highlighting = none
+resharper_redundant_using_directive_highlighting = none
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscored.capitalization = camel_case
+dotnet_naming_style.underscored.required_prefix =
+dotnet_naming_rule.private_fields_underscored.symbols = private_fields
+dotnet_naming_rule.private_fields_underscored.style = underscored
+dotnet_naming_rule.private_fields_underscored.severity = none
+
+[*.razor]
+resharper_remove_this_qualifier = false
+remove_this_qualifier = false
+resharper_redundant_argument_default_value_highlighting = hint
+resharper_redundant_bool_compare_highlighting = none
+
+[{*Handler.cs,Program.cs}]
+dotnet_diagnostic.ASA001.severity = none

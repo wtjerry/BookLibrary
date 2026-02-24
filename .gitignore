@@ -1,0 +1,17 @@
+.vs/
+.idea/
+
+artifacts/
+
+.DS_Store
+
+bin/
+obj/
+
+*.user
+
+.env
+
+worktrees/
+
+docs/plans/

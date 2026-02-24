@@ -1,0 +1,163 @@
+@page "/"
+@implements IAsyncDisposable
+
+@using Microsoft.AspNetCore.SignalR.Client
+@using Microsoft.Extensions.Configuration
+
+@inject IHttpClientFactory HttpClientFactory
+@inject IConfiguration Configuration
+
+<div class="card">
+    <h2>Book Catalog</h2>
+
+    @if (this.books == null)
+    {
+        <p class="loading">Loading...</p>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var book in this.books)
+                {
+                    <tr>
+                        <td>@book.Title</td>
+                        <td>
+                            <md-filled-button @onclick="() => this.CheckoutBookAsync(book.Id)">Checkout</md-filled-button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<div class="card">
+    <h2>Checked Out Books</h2>
+
+    @if (this.checkouts == null)
+    {
+        <p class="loading">Loading...</p>
+    }
+    else if (this.checkouts.Count == 0)
+    {
+        <p class="empty-state">No books checked out.</p>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Checked Out</th>
+                    <th>Return By</th>
+                    <th>Overdue Since</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var checkout in this.checkouts)
+                {
+                    <tr class="@(checkout.IsOverdue ? "overdue" : "")">
+                        <td>@checkout.BookTitle</td>
+                        <td>@checkout.CheckoutDate.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                        <td>
+                            @checkout.ReturnBy.ToString("yyyy-MM-dd HH:mm:ss")
+                            @if (checkout.IsOverdue)
+                            {
+                                <span class="overdue-badge">Overdue</span>
+                            }
+                        </td>
+                        <td>
+                            @if (checkout.OverdueSince.HasValue)
+                            {
+                                @checkout.OverdueSince.Value.ToString("yyyy-MM-dd HH:mm:ss")
+                            }
+                        </td>
+                        <td>
+                            <md-outlined-button @onclick="() => this.ReturnBookAsync(checkout.Id)">Return</md-outlined-button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@code {
+    private IReadOnlyCollection<BookModel>? books;
+    private IReadOnlyCollection<CheckoutModel>? checkouts;
+    private HubConnection? hubConnection;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await this.LoadDataAsync();
+        await this.EstablishHubConnectionAsync();
+    }
+
+    private async Task EstablishHubConnectionAsync()
+    {
+        var backendUrl = this.Configuration.GetValue<string>("BackendUrl")!;
+
+        this.hubConnection = new HubConnectionBuilder()
+            .WithUrl($"{backendUrl}/notifications/book-library")
+            .WithAutomaticReconnect()
+            .WithStatefulReconnect()
+            .Build();
+
+        this.hubConnection.On("CheckoutsChanged", this.OnNotificationReceivedAsync);
+        this.hubConnection.On("OverduesChanged", this.OnNotificationReceivedAsync);
+
+        await this.hubConnection.StartAsync();
+    }
+
+    private async Task OnNotificationReceivedAsync()
+    {
+        await this.LoadDataAsync();
+        await this.InvokeAsync(this.StateHasChanged);
+    }
+
+    private async Task LoadDataAsync()
+    {
+        var client = this.HttpClientFactory.CreateClient("Backend");
+        this.books = await client.GetFromJsonAsync<IReadOnlyCollection<BookModel>>("api/ui/books");
+        this.checkouts = await client.GetFromJsonAsync<IReadOnlyCollection<CheckoutModel>>("api/ui/checkouts");
+    }
+
+    private async Task CheckoutBookAsync(Guid bookId)
+    {
+        var client = this.HttpClientFactory.CreateClient("Backend");
+        await client.PutAsync($"api/ui/checkouts/{bookId}", null);
+    }
+
+    private async Task ReturnBookAsync(Guid checkoutId)
+    {
+        var client = this.HttpClientFactory.CreateClient("Backend");
+        await client.DeleteAsync($"api/ui/checkouts/{checkoutId}");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (this.hubConnection is not null)
+        {
+            await this.hubConnection.DisposeAsync();
+        }
+    }
+
+    private sealed record BookModel(Guid Id, string Title);
+
+    private sealed record CheckoutModel(
+        Guid Id,
+        Guid BookId,
+        string BookTitle,
+        DateTimeOffset CheckoutDate,
+        DateTimeOffset ReturnBy,
+        bool IsOverdue,
+        DateTimeOffset? OverdueSince);
+}
